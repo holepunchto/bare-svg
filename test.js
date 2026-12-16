@@ -86,11 +86,14 @@ test('decode throws when parsing panics', (t) => {
   t.exception(() => svg.decode(image), /Failed to parse SVG/)
 })
 
-test('decode throws when rendering panics', (t) => {
-  // An offset that overflows the filter region panics inside tiny-skia.
+test('decode renders a filter offset that overflows', (t) => {
+  // This offset panicked inside tiny-skia before resvg 0.51.
   const image = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><filter id="f"><feOffset dx="1e38" dy="1e38"/></filter><rect width="10" height="10" filter="url(#f)"/></svg>`
 
-  t.exception(() => svg.decode(image), /Failed to render SVG/)
+  const result = svg.decode(image)
+
+  t.is(result.width, 64)
+  t.is(result.height, 64)
 })
 
 test('encode throws', (t) => {
