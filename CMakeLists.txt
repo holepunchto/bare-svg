@@ -9,7 +9,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 project(bare_svg C)
 
 fetch_package(
-  "github:linebender/resvg@0.46.0"
+  "github:linebender/resvg@0.51.0"
   SOURCE_DIR resvg
   PATCHES
     patches/01-resvg-staticlib.patch
